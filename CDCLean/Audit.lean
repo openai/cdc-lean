@@ -15,5 +15,6 @@ The final Seymour-only theorem is included in the audit below.
 #print axioms CDCLean.FiniteGraph.expansionGraph_bridgeless
 #print axioms CDCLean.FiniteGraph.tutteFlowCardinalityInvariant
 #print axioms CDCLean.FiniteGraph.IndexedEvenDoubleCover.toCycleDoubleCover
-#print axioms CDCLean.cycleDoubleCover_of_sixFlow_of_orderEightFlowTransfer
 #print axioms CDCLean.cycleDoubleCover_of_sixFlow
+#print axioms CDCLean.cycleDoubleCover_of_gammaFlow
+#print axioms CDCLean.cycleDoubleCover_of_bridgeless
