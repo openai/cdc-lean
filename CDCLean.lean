@@ -10,6 +10,7 @@ import CDCLean.CycleDecomposition
 import CDCLean.Expansion
 import CDCLean.PathCut
 import CDCLean.NashWilliams
+import CDCLean.JaegerKilpatrick
 import CDCLean.Main
 
 /-!
