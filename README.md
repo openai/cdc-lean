@@ -1,10 +1,10 @@
 # CDC Lean formalization
 
-This project kernel-checks the claimed implication from Seymour's nowhere-zero 6-flow theorem to
-a cycle double cover for finite loopless bridgeless multigraphs. The endpoint is
-`CDCLean.cycleDoubleCover_of_sixFlow` in `CDCLean/Main.lean`; Seymour's theorem is an explicit
-argument, not an axiom. Lean is pinned to `v4.31.0` and Mathlib to
-`9a9483a92959bc92bd6a60176dd1fe597298c1f8`.
+This project kernel-checks an unconditional cycle double cover theorem for finite loopless
+bridgeless multigraphs. The endpoint is `CDCLean.cycleDoubleCover_of_bridgeless` in
+`CDCLean/Main.lean`; it uses the formalized Jaeger--Kilpatrick eight-flow theorem to construct
+a nowhere-zero `Gamma = (ZMod 2)^3` flow and then converts that flow into a cycle double cover.
+Lean is pinned to `v4.31.0` and Mathlib to `9a9483a92959bc92bd6a60176dd1fe597298c1f8`.
 
 ## Setup
 

@@ -899,7 +899,7 @@ theorem card_contractEdge_lt [Nonempty V] (e : E) :
     apply Quotient.sound
     exact Or.inr (Or.inl ⟨rfl, rfl⟩)
 
-/-- Connected bridgeless graphs admit a nowhere-zero `Gamma`-flow.  A two-edge cut is
+/-- Connected bridgeless graphs have a nowhere-zero `Gamma`-flow.  A two-edge cut is
 contracted recursively; when no such cut remains, the doubled-edge tree packing above
 applies. -/
 theorem jaegerKilpatrickEightFlow_connected

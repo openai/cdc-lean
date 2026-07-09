@@ -1,6 +1,6 @@
 # Verification record
 
-Date: 2026-06-18 (UTC)
+Date: 2026-07-09 (UTC)
 
 Toolchain:
 
@@ -17,11 +17,13 @@ rg -n '\bsorry\b|\badmit\b|\bnative_decide\b|^\s*(axiom|opaque|unsafe)\b' --glob
 
 Results:
 
-- The complete library build succeeded (`1682` Lake jobs); only linter warnings were emitted.
+- The complete library build succeeded (`1727` Lake jobs) with no warnings.
 - The source scan returned no matches.
 - `#print axioms` reported exactly `propext`, `Classical.choice`, and `Quot.sound` for the final
-  theorem `CDCLean.cycleDoubleCover_of_sixFlow` and for every audited critical intermediate
+  theorem `CDCLean.cycleDoubleCover_of_bridgeless` and for every audited critical intermediate
   theorem. In particular, there is no project-specific axiom and no native-decision axiom.
 
-The final theorem treats Seymour's nowhere-zero integer 6-flow theorem as an explicit argument.
-It does not formalize or assume a proof of Seymour's theorem inside this repository.
+The final theorem is unconditional for finite loopless bridgeless multigraphs. It uses the
+formalized Jaeger--Kilpatrick eight-flow theorem to produce a nowhere-zero
+`Gamma = (ZMod 2)^3` flow on a cubic expansion, then converts that flow into a cycle double
+cover.
