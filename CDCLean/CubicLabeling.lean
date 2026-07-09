@@ -44,8 +44,14 @@ def compatibilityRhs (G : CubicGraph V E) (f : GammaFlow G) (e : E) : Gamma :=
 def compatibilityMap (G : CubicGraph V E) (f : GammaFlow G) :
     ((V → Gamma) × (E → F₂)) →ₗ[F₂] (E → Gamma) where
   toFun x e := x.1 (G.endAt e 0) + x.1 (G.endAt e 1) + x.2 e • f.val e
-  map_add' x y := by ext e i <;> dsimp <;> ring
-  map_smul' c x := by ext e i <;> dsimp <;> ring
+  map_add' x y := by
+    ext e i
+    dsimp
+    ring
+  map_smul' c x := by
+    ext e i
+    dsimp
+    ring
 
 /-- A linear functional on an edge-indexed product, restricted to coordinate `e`. -/
 def coordinateFunctional (φ : Module.Dual F₂ (E → Gamma)) (e : E) :
@@ -113,6 +119,7 @@ theorem flow_triple_properties :
       z = x + y ∧ x ≠ y := by
   decide
 
+omit [DecidableEq V] in
 /-- A common endpoint-sum formula, expressed after reindexing edge ends as vertex slots. -/
 theorem dual_end_sum (G : CubicGraph V E) (φ : Module.Dual F₂ (E → Gamma))
     (q : V → E → Gamma) :
@@ -134,6 +141,7 @@ theorem dual_end_sum (G : CubicGraph V E) (φ : Module.Dual F₂ (E → Gamma))
             rw [G.sum_edgeEnds_eq_sum_vertexSlots]
             simp [CubicGraph.edgeAt, CubicGraph.endAt]
 
+omit [DecidableEq V] in
 theorem dual_compatibility_vertex_part (G : CubicGraph V E) (f : GammaFlow G)
     (φ : Module.Dual F₂ (E → Gamma)) (t : V → Gamma) :
     φ (compatibilityMap G f (t, 0)) =
@@ -145,6 +153,7 @@ theorem dual_compatibility_vertex_part (G : CubicGraph V E) (f : GammaFlow G)
         simp [compatibilityMap]]
   exact dual_end_sum G φ (fun v _ ↦ t v)
 
+omit [DecidableEq V] in
 theorem dual_compatibility_edge_part (G : CubicGraph V E) (f : GammaFlow G)
     (φ : Module.Dual F₂ (E → Gamma)) (ε : E → F₂) :
     φ (compatibilityMap G f (0, ε)) =
@@ -172,8 +181,8 @@ theorem compatibility_solvable (G : CubicGraph V E) (f : GammaFlow G) :
             coordinateFunctional φ e (eps e • f.val e) := by
               apply Fintype.sum_eq_single e
               intro k hke
-              simp [eps, Pi.single_apply, hke]
-        _ = coordinateFunctional φ e (f.val e) := by simp [eps, Pi.single_apply]
+              simp [eps, hke]
+        _ = coordinateFunctional φ e (f.val e) := by simp [eps]
     rw [hcollapse] at hz
     exact hz
   have hvertex (v : V) : ∑ i : Fin 3, η (G.edgeAt v i) = 0 := by
@@ -191,8 +200,8 @@ theorem compatibility_solvable (G : CubicGraph V E) (f : GammaFlow G) :
               ∑ i : Fin 3, η (G.edgeAt v i) (tv v) := by
                 apply Fintype.sum_eq_single v
                 intro w hwv
-                simp [tv, Pi.single_apply, hwv]
-          _ = ∑ i : Fin 3, η (G.edgeAt v i) q := by simp [tv, Pi.single_apply]
+                simp [tv, hwv]
+          _ = ∑ i : Fin 3, η (G.edgeAt v i) q := by simp [tv]
       rw [hcollapse] at hz
       exact hz
     simpa [Finset.sum_apply] using hz'

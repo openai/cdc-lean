@@ -56,6 +56,7 @@ noncomputable def crossingClass (S : Finset E) (P : Setoid V) : Finset E := by
   classical
   exact S.filter fun e ↦ ¬ P.r (G.endAt e 0) (G.endAt e 1)
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem mem_crossingClass {S : Finset E} {P : Setoid V} {e : E} :
     e ∈ G.crossingClass S P ↔
@@ -63,6 +64,7 @@ theorem mem_crossingClass {S : Finset E} {P : Setoid V} {e : E} :
   classical
   simp [crossingClass]
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem crossingClass_subset_crossingEdges (S : Finset E) (P : Setoid V) :
     G.crossingClass S P ⊆ G.crossingEdges P := by
   intro e he
@@ -97,6 +99,7 @@ noncomputable def insideEdges (S : Finset E) (P : Setoid V) (u : V) : Finset E :
   classical
   exact S.filter fun e ↦ P.r (G.endAt e 0) u ∧ P.r (G.endAt e 1) u
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem mem_insideEdges {S : Finset E} {P : Setoid V} {u : V} {e : E} :
     e ∈ G.insideEdges S P u ↔
@@ -104,6 +107,7 @@ theorem mem_insideEdges {S : Finset E} {P : Setoid V} {u : V} {e : E} :
   classical
   simp [insideEdges]
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem insideEdges_eq_of_rel {S : Finset E} {P : Setoid V} {u v : V}
     (huv : P.r u v) : G.insideEdges S P u = G.insideEdges S P v := by
   classical
@@ -115,11 +119,13 @@ theorem insideEdges_eq_of_rel {S : Finset E} {P : Setoid V} {u v : V}
   · rintro ⟨he, he0, he1⟩
     exact ⟨he, P.trans he0 (P.symm huv), P.trans he1 (P.symm huv)⟩
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem insideEdges_subset (S : Finset E) (P : Setoid V) (u : V) :
     G.insideEdges S P u ⊆ S := by
   intro e he
   exact ((mem_insideEdges (G := G)).mp he).1
 
+omit [DecidableEq V] in
 theorem insideEdges_erase (S : Finset E) (P : Setoid V) (u : V) (e : E) :
     G.insideEdges (S.erase e) P u = (G.insideEdges S P u).erase e := by
   classical
@@ -144,6 +150,7 @@ noncomputable def refineSetoid (P : Setoid V) (S : Finset E) : Setoid V where
       have hEq := G.insideEdges_eq_of_rel (S := S) huv.1
       exact huv.2.trans (hEq ▸ hvw.2)
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem refineSetoid_le (P : Setoid V) (S : Finset E) {u v : V}
     (h : (G.refineSetoid P S).r u v) : P.r u v :=
   h.1
@@ -154,12 +161,14 @@ noncomputable def colorClass {k : ℕ} (χ : E → Fin k) (i : Fin k) : Finset E
   classical
   exact Finset.univ.filter fun e ↦ χ e = i
 
+omit [DecidableEq E] in
 @[simp]
 theorem mem_colorClass {k : ℕ} {χ : E → Fin k} {i : Fin k} {e : E} :
     e ∈ colorClass χ i ↔ χ e = i := by
   classical
   simp [colorClass]
 
+omit [DecidableEq E] in
 theorem colorClass_disjoint {k : ℕ} (χ : E → Fin k) {i j : Fin k} (hij : i ≠ j) :
     Disjoint (colorClass χ i) (colorClass χ j) := by
   classical
@@ -167,6 +176,7 @@ theorem colorClass_disjoint {k : ℕ} (χ : E → Fin k) {i j : Fin k} (hij : i 
   intro e hei hej
   exact hij ((mem_colorClass.mp hei).symm.trans (mem_colorClass.mp hej))
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem crossingClass_colorClass_disjoint {k : ℕ} (χ : E → Fin k) (P : Setoid V)
     {i j : Fin k} (hij : i ≠ j) :
     Disjoint (G.crossingClass (colorClass χ i) P)
@@ -177,6 +187,7 @@ theorem crossingClass_colorClass_disjoint {k : ℕ} (χ : E → Fin k) (P : Seto
     ((mem_crossingClass (G := G)).mp hei).1
     ((mem_crossingClass (G := G)).mp hej).1).elim
 
+omit [DecidableEq V] in
 theorem crossingEdges_eq_biUnion_crossingClass {k : ℕ} [NeZero k]
     (χ : E → Fin k) (P : Setoid V) :
     G.crossingEdges P =
@@ -186,6 +197,7 @@ theorem crossingEdges_eq_biUnion_crossingClass {k : ℕ} [NeZero k]
   ext e
   simp [crossingEdges, crossingClass, colorClass]
 
+omit [DecidableEq V] in
 theorem crossingEdges_card_eq_sum_crossingClass {k : ℕ} [NeZero k]
     (χ : E → Fin k) (P : Setoid V) :
     (G.crossingEdges P).card =
@@ -195,6 +207,7 @@ theorem crossingEdges_card_eq_sum_crossingClass {k : ℕ} [NeZero k]
   intro i _ j _ hij
   exact G.crossingClass_colorClass_disjoint χ P hij
 
+omit [DecidableEq E] in
 theorem mem_some_colorClass {k : ℕ} [NeZero k] (χ : E → Fin k) (e : E) :
     ∃ i : Fin k, e ∈ colorClass χ i := by
   exact ⟨χ e, mem_colorClass.mpr rfl⟩
@@ -230,12 +243,14 @@ noncomputable def firstDisconnectedColor {k : ℕ} (χ : E → Fin k) (P : Setoi
         exact ⟨i, by simp [hi]⟩))
   else none
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem firstDisconnectedColor_eq_none_iff {k : ℕ} (χ : E → Fin k) (P : Setoid V) :
     G.firstDisconnectedColor χ P = none ↔ ¬ G.NeedsRefinement χ P := by
   classical
   unfold firstDisconnectedColor
   split <;> simp_all
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem firstDisconnectedColor_spec {k : ℕ} {χ : E → Fin k} {P : Setoid V}
     {i : Fin k} (h : G.firstDisconnectedColor χ P = some i) :
     ¬ G.InternallyConnected (colorClass χ i) P := by
@@ -254,6 +269,7 @@ theorem firstDisconnectedColor_spec {k : ℕ} {χ : E → Fin k} {P : Setoid V}
     simpa using hmem
   · simp at h
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem internallyConnected_iff_of_refineSetoid_eq
     {S T : Finset E} {P : Setoid V}
     (hEq : G.refineSetoid P S = G.refineSetoid P T) :
@@ -268,6 +284,7 @@ theorem internallyConnected_iff_of_refineSetoid_eq
     rw [← hEq] at hrel
     exact hrel.2
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem firstDisconnectedColor_internal_of_lt {k : ℕ}
     {χ : E → Fin k} {P : Setoid V} {c d : Fin k}
     (hc : G.firstDisconnectedColor χ P = some c)
@@ -291,6 +308,7 @@ theorem firstDisconnectedColor_internal_of_lt {k : ℕ}
     exact (not_le_of_gt hdc hle)
   · simp at hc
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem firstDisconnectedColor_eq_some_of_spec {k : ℕ}
     {χ : E → Fin k} {P : Setoid V} {c : Fin k}
     (hbad : ¬ G.InternallyConnected (colorClass χ c) P)
@@ -313,7 +331,7 @@ theorem firstDisconnectedColor_eq_some_of_spec {k : ℕ}
     by_contra hnot
     have hdc : d < c := lt_of_not_ge hnot
     exact ((Finset.mem_filter.mp hdB).2) (hbefore d hdc)
-  simpa [B, hmin]
+  simp [B, hmin]
 
 /-- One deterministic refinement step. -/
 noncomputable def refineOnce {k : ℕ} (χ : E → Fin k) (P : Setoid V) : Setoid V :=
@@ -326,6 +344,7 @@ noncomputable def kaiserPartition {k : ℕ} (χ : E → Fin k) : ℕ → Setoid 
   | 0 => ⊤
   | n + 1 => G.refineOnce χ (kaiserPartition χ n)
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem kaiserPartition_succ_refines {k : ℕ} (χ : E → Fin k) (n : ℕ) {u v : V}
     (h : (G.kaiserPartition χ (n + 1)).r u v) :
     (G.kaiserPartition χ n).r u v := by
@@ -342,6 +361,7 @@ theorem kaiserPartition_succ_refines {k : ℕ} (χ : E → Fin k) (n : ℕ) {u v
         exact h
       exact G.refineSetoid_le _ _ h'
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem kaiserPartition_refines_of_le {k : ℕ} (χ : E → Fin k)
     {m n : ℕ} (hmn : m ≤ n) {u v : V}
     (h : (G.kaiserPartition χ n).r u v) :
@@ -356,6 +376,7 @@ def HasFiniteLevel {k : ℕ} (χ : E → Fin k) (e : E) (m : ℕ) : Prop :=
   (G.kaiserPartition χ m).r (G.endAt e 0) (G.endAt e 1) ∧
     ¬ (G.kaiserPartition χ (m + 1)).r (G.endAt e 0) (G.endAt e 1)
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem finiteLevel_unique {k : ℕ} {χ : E → Fin k} {e : E} {m n : ℕ}
     (hm : G.HasFiniteLevel χ e m) (hn : G.HasFiniteLevel χ e n) : m = n := by
   by_contra hne
@@ -367,6 +388,7 @@ theorem finiteLevel_unique {k : ℕ} {χ : E → Fin k} {e : E} {m n : ℕ}
     apply hsep
     exact G.kaiserPartition_refines_of_le χ (Nat.succ_le_of_lt hnm) hm.1
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem exists_finiteLevel_of_not_rel {k : ℕ} {χ : E → Fin k} {e : E} {n : ℕ}
     (hnot : ¬ (G.kaiserPartition χ n).r (G.endAt e 0) (G.endAt e 1)) :
     ∃ m : ℕ, G.HasFiniteLevel χ e m := by
@@ -405,12 +427,14 @@ def IsSuperfluousAt {k : ℕ} (χ : E → Fin (k + 1)) (e : E) (m : ℕ) : Prop 
 def HasSuperfluousEdge {k : ℕ} (χ : E → Fin (k + 1)) : Prop :=
   ∃ e m, G.IsSuperfluousAt χ e m
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem insideEdges_top (S : Finset E) (u : V) :
     G.insideEdges S ⊤ u = S := by
   classical
   ext e
   simp [insideEdges]
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem internallyConnected_top_iff_connects [Nonempty V] (S : Finset E) :
     G.InternallyConnected S ⊤ ↔ G.Connects S := by
   constructor
@@ -426,6 +450,7 @@ theorem internallyConnected_top_iff_connects [Nonempty V] (S : Finset E) :
     rw [G.insideEdges_top S u]
     exact h.preconnected u v
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem first_partition_is_residual_components [Nonempty V] {k : ℕ}
     (χ : E → Fin (k + 1)) (hprefix : G.PrefixTrees χ)
     (hdisc : ¬ G.Connects (residualClass χ)) :
@@ -454,7 +479,7 @@ theorem first_partition_is_residual_components [Nonempty V] {k : ℕ}
     have hbad : ¬ G.InternallyConnected (colorClass χ (B.min' hB)) ⊤ := by
       exact (Finset.mem_filter.mp hminmem).2
     have hmin : B.min' hB = Fin.last k := honly _ hbad
-    simpa [B, hmin]
+    simp [B, hmin]
   simp [refineOnce, hfirst, residualClass]
 
 /-- Turn a setoid into the finite partition with the same classes.  The explicit classical
@@ -476,6 +501,7 @@ theorem rel_iff_of_finpartition_eq {P Q : Setoid V}
   classical
   rw [← finpartitionOfSetoid_rel_iff, h, finpartitionOfSetoid_rel_iff]
 
+omit [DecidableEq E] in
 /-- The deterministic refinement process reaches a stable partition.  This is the finite
 termination fact hidden behind Kaiser's notation `P∞`. -/
 theorem exists_stable_kaiserPartition {k : ℕ} (χ : E → Fin k) :
@@ -552,6 +578,7 @@ theorem exists_stable_kaiserPartition {k : ℕ} (χ : E → Fin k) :
         rw [hcol] at hnext
         exact hnreach hnext.2
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem internallyConnected_of_stable {k : ℕ} {χ : E → Fin k} {n : ℕ}
     (hstable : G.firstDisconnectedColor χ (G.kaiserPartition χ n) = none)
     (i : Fin k) :
@@ -563,6 +590,7 @@ theorem internallyConnected_of_stable {k : ℕ} {χ : E → Fin k} {n : ℕ}
     exact ((G.firstDisconnectedColor_eq_none_iff χ _).1 hnone) hneed
   exact this hstable
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem kaiserPartition_stable_after {k : ℕ} {χ : E → Fin k} {n : ℕ}
     (hstable : G.firstDisconnectedColor χ (G.kaiserPartition χ n) = none) :
     ∀ t : ℕ, G.kaiserPartition χ (n + t) = G.kaiserPartition χ n := by
@@ -580,16 +608,19 @@ theorem kaiserPartition_stable_after {k : ℕ} {χ : E → Fin k} {n : ℕ}
 noncomputable def swapColor {k : ℕ} (χ : E → Fin k) (e e' : E) : E → Fin k :=
   Function.update (Function.update χ e (χ e')) e' (χ e)
 
+omit [Fintype E] in
 theorem swapColor_apply_left {k : ℕ} (χ : E → Fin k) {e e' : E} (h : e ≠ e') :
     swapColor χ e e' e = χ e' := by
   classical
   simp [swapColor, h]
 
+omit [Fintype E] in
 theorem swapColor_apply_right {k : ℕ} (χ : E → Fin k) (e e' : E) :
     swapColor χ e e' e' = χ e := by
   classical
   simp [swapColor]
 
+omit [Fintype E] in
 theorem swapColor_apply_of_ne {k : ℕ} (χ : E → Fin k) {e e' x : E}
     (hxe : x ≠ e) (hxe' : x ≠ e') :
     swapColor χ e e' x = χ x := by
@@ -604,10 +635,10 @@ theorem colorClass_swap_left {k : ℕ} (χ : E → Fin k) {e e' : E}
   ext x
   by_cases hxe : x = e
   · subst x
-    simp [mem_colorClass, swapColor_apply_left χ hee', hcol, hcol.symm, hee']
+    simp [mem_colorClass, swapColor_apply_left χ hee', hcol.symm, hee']
   · by_cases hxe' : x = e'
     · subst x
-      simp [mem_colorClass, swapColor_apply_right, hee', hee'.symm, hcol, hcol.symm]
+      simp [mem_colorClass, swapColor_apply_right, hee'.symm, hcol.symm]
     · simp [mem_colorClass, swapColor_apply_of_ne χ hxe hxe', hxe, hxe']
 
 theorem colorClass_swap_right {k : ℕ} (χ : E → Fin k) {e e' : E}
@@ -618,10 +649,10 @@ theorem colorClass_swap_right {k : ℕ} (χ : E → Fin k) {e e' : E}
   ext x
   by_cases hxe : x = e
   · subst x
-    simp [mem_colorClass, swapColor_apply_left χ hee', hee', hee'.symm, hcol, hcol.symm]
+    simp [mem_colorClass, swapColor_apply_left χ hee', hee', hcol]
   · by_cases hxe' : x = e'
     · subst x
-      simp [mem_colorClass, swapColor_apply_right, hee', hee'.symm, hcol, hcol.symm]
+      simp [mem_colorClass, swapColor_apply_right, hee'.symm, hcol]
     · simp [mem_colorClass, swapColor_apply_of_ne χ hxe hxe', hxe, hxe']
 
 theorem colorClass_swap_other {k : ℕ} (χ : E → Fin k) {e e' : E} {i : Fin k}
@@ -641,8 +672,9 @@ theorem colorClass_swap_other {k : ℕ} (χ : E → Fin k) {e e' : E} {i : Fin k
       constructor <;> intro h
       · exact (hi h.symm).elim
       · exact (hi' h.symm).elim
-    · simp [mem_colorClass, swapColor_apply_of_ne χ hxe hxe', hxe, hxe']
+    · simp [mem_colorClass, swapColor_apply_of_ne χ hxe hxe']
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem supportGraph_adj_iff (S : Finset E) (u v : V) :
     (G.supportGraph S).Adj u v ↔
       u ≠ v ∧ ∃ e ∈ S,
@@ -662,6 +694,7 @@ theorem supportGraph_adj_iff (S : Finset E) (u v : V) :
 /-- The unordered endpoint pair of a genuine multiedge. -/
 def symEdge (e : E) : Sym2 V := s(G.endAt e 0, G.endAt e 1)
 
+omit [DecidableEq E] in
 theorem edgeFinset_supportGraph (S : Finset E)
     [Fintype (G.supportGraph S).edgeSet] :
     (G.supportGraph S).edgeFinset = S.image G.symEdge := by
@@ -691,6 +724,7 @@ theorem edgeFinset_supportGraph (S : Finset E)
             rw [hends.1, hends.2, huv]
           exact ⟨huv, e, he, Or.inr hends⟩
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem supportGraph_mono {S T : Finset E} (hST : S ⊆ T) :
     G.supportGraph S ≤ G.supportGraph T := by
   intro u v huv
@@ -699,6 +733,7 @@ theorem supportGraph_mono {S T : Finset E} (hST : S ⊆ T) :
   rcases huv with ⟨huv, e, he, hends⟩
   exact ⟨huv, e, hST he, hends⟩
 
+omit [DecidableEq E] in
 theorem exists_edge_of_mem_supportGraph_edgeSet (S : Finset E) {z : Sym2 V}
     (hz : z ∈ (G.supportGraph S).edgeSet) :
     ∃ e ∈ S, G.symEdge e = z := by
@@ -708,14 +743,17 @@ theorem exists_edge_of_mem_supportGraph_edgeSet (S : Finset E) {z : Sym2 V}
   rw [G.edgeFinset_supportGraph S] at hz'
   exact Finset.mem_image.mp hz'
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem reachableIn_mono {S T : Finset E} (hST : S ⊆ T) {u v : V}
     (h : G.ReachableIn S u v) : G.ReachableIn T u v := by
   exact h.mono (G.supportGraph_mono hST)
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem connects_mono {S T : Finset E} (hST : S ⊆ T)
     (h : G.Connects S) : G.Connects T := by
   exact h.mono (G.supportGraph_mono hST)
 
+omit [Fintype V] [DecidableEq V] in
 theorem reachable_of_adj_reachable {H K : SimpleGraph V}
     (hstep : ∀ {u v : V}, H.Adj u v → K.Reachable u v) {u v : V}
     (h : H.Reachable u v) : K.Reachable u v := by
@@ -724,6 +762,7 @@ theorem reachable_of_adj_reachable {H K : SimpleGraph V}
   | nil => exact SimpleGraph.Reachable.refl _
   | cons hadj p ih => exact (hstep hadj).trans ih
 
+omit [Fintype V] [DecidableEq V] in
 /-- A map of vertices that sends every edge to a route sends every route to a route.
 Unlike a graph homomorphism, this allows an edge to collapse to a point; that is exactly
 what happens when an internal edge is contracted by a partition. -/
@@ -736,6 +775,7 @@ theorem reachable_map_of_adj_reachable {W : Type*} {H : SimpleGraph V}
   | nil => exact SimpleGraph.Reachable.refl _
   | cons hadj p ih => exact (hstep hadj).trans ih
 
+omit [Fintype V] [DecidableEq V] in
 /-- If every edge of a walk has both ends in a set, then the whole walk stays in that
 set, provided its first vertex does. -/
 theorem walk_support_subset_of_adj {H : SimpleGraph V} {s : Set V}
@@ -755,6 +795,7 @@ theorem walk_support_subset_of_adj {H : SimpleGraph V} {s : Set V}
       · exact (hedge hadj).1
       · exact ih (hedge hadj).2 x hx
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- Internal connectedness of one color class becomes ordinary connectedness after
 restricting to a single partition class. -/
 theorem inside_induce_connected [Nonempty V] (S : Finset E) (P : Setoid V) (u : V)
@@ -783,6 +824,7 @@ theorem inside_induce_connected [Nonempty V] (S : Finset E) (P : Setoid V) (u : 
         by simpa [hends.1] using hi.2.1⟩
   exact ⟨p.induce _ (walk_support_subset_of_adj p hx hedge)⟩
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- Contracting classes preserves connectedness: a route in S projects to a route
 between the corresponding quotient vertices, with internal edges collapsing to points. -/
 theorem quotientGraph_connected_of_connects [Nonempty V] (S : Finset E) (P : Setoid V)
@@ -836,6 +878,7 @@ theorem quotientGraph_connected_of_connects [Nonempty V] (S : Finset E) (P : Set
                 exact hq ▸ SimpleGraph.Reachable.refl _
           · exact hS.preconnected u v
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- If every partition class is internally connected and the contracted graph is
 connected, then the original edge set is connected. -/
 theorem connects_of_internal_of_quotient_connects [Nonempty V]
@@ -911,6 +954,7 @@ theorem connects_of_internal_of_quotient_connects [Nonempty V]
     · exact hquot
   exact hu.trans (hlift.trans hv.symm)
 
+omit [DecidableEq V] in
 theorem insideEdges_subset_erase_of_crossing {S : Finset E} {P : Setoid V} {e : E}
     (he : e ∈ G.crossingClass S P) (u : V) :
     G.insideEdges S P u ⊆ S.erase e := by
@@ -922,6 +966,7 @@ theorem insideEdges_subset_erase_of_crossing {S : Finset E} {P : Setoid V} {e : 
   exact ((mem_crossingClass (G := G)).mp he).2
     (P.trans hi.2.1 (P.symm hi.2.2))
 
+omit [DecidableEq V] in
 /-- A cyclic edge in the contracted graph lifts to a cyclic genuine multiedge.  Internal
 routes avoid the chosen edge because that edge crosses the partition. -/
 theorem cyclicEdge_of_quotient_cyclic_of_internal [Nonempty V]
@@ -1020,6 +1065,7 @@ theorem cyclicEdge_of_quotient_cyclic_of_internal [Nonempty V]
   exact ⟨((mem_crossingClass (G := G)).mp heCross).1,
     h0.trans (hlift.trans h1.symm)⟩
 
+omit [DecidableEq V] in
 /-- Deleting a cyclic edge preserves every reachability relation. -/
 theorem reachableIn_erase_of_cyclic {S : Finset E} {e : E}
     (he : G.IsCyclicEdge S e) {u v : V}
@@ -1047,6 +1093,7 @@ theorem reachableIn_erase_of_cyclic {S : Finset E} {e : E}
       exact ⟨hxy, f, Finset.mem_erase.mpr ⟨hfe, hfS⟩, Or.inr hends⟩
   exact h
 
+omit [DecidableEq V] in
 theorem componentSetoid_erase_eq_of_cyclic {S : Finset E} {e : E}
     (he : G.IsCyclicEdge S e) :
     G.componentSetoid (S.erase e) = G.componentSetoid S := by
@@ -1057,6 +1104,7 @@ theorem componentSetoid_erase_eq_of_cyclic {S : Finset E} {e : E}
     exact G.reachableIn_mono (Finset.erase_subset _ _) h
   · exact G.reachableIn_erase_of_cyclic he
 
+omit [DecidableEq V] in
 /-- Deleting a non-cyclic edge strictly increases the number of connected components. -/
 theorem component_card_lt_of_not_cyclic [Nonempty V] {S : Finset E} {e : E}
     (heS : e ∈ S) (hne : ¬ G.IsCyclicEdge S e) :
@@ -1096,6 +1144,7 @@ theorem component_card_lt_of_not_cyclic [Nonempty V] {S : Finset E} {e : E}
   have hlt := Fintype.card_lt_of_surjective_not_injective f hsurj hnotinj
   simpa [H, K, Nat.card_eq_fintype_card] using hlt
 
+omit [DecidableEq V] in
 theorem isCyclicEdge_mono {S T : Finset E} (hST : S ⊆ T) {e : E}
     (he : G.IsCyclicEdge S e) :
     G.IsCyclicEdge T e := by
@@ -1104,6 +1153,7 @@ theorem isCyclicEdge_mono {S T : Finset E} (hST : S ⊆ T) {e : E}
   have hf' := Finset.mem_erase.mp hf
   exact Finset.mem_erase.mpr ⟨hf'.1, hST hf'.2⟩
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem component_card_le_vertex_card (S : Finset E) :
     Nat.card (G.supportGraph S).ConnectedComponent ≤ Fintype.card V := by
   have hsurj : Function.Surjective ((G.supportGraph S).connectedComponentMk) := by
@@ -1149,7 +1199,7 @@ theorem exists_cyclic_of_disconnected_of_card_ge [Nonempty V] (S : Finset E)
     ∃ e : E, G.IsCyclicEdge S e := by
   classical
   by_contra hnone
-  push_neg at hnone
+  push Not at hnone
   have hforest := G.card_add_components_le_of_no_cyclic S
     (fun e _ => hnone e)
   have hcomp :
@@ -1166,6 +1216,7 @@ theorem exists_cyclic_of_disconnected_of_card_ge [Nonempty V] (S : Finset E)
   have hVpos : 0 < Fintype.card V := Fintype.card_pos_iff.mpr inferInstance
   omega
 
+omit [Fintype E] in
 theorem card_exchange {S : Finset E} {e e' : E}
     (he' : e' ∈ S) (he : e ∉ S) :
     ((S.erase e') ∪ {e}).card = S.card := by
@@ -1175,6 +1226,7 @@ theorem card_exchange {S : Finset E} {e e' : E}
     Finset.card_erase_of_mem he']
   omega
 
+omit [DecidableEq V] in
 theorem isSpanningTree_of_exchange {T : Finset E} {e e' : E}
     (hT : G.IsSpanningTree T) (he' : e' ∈ T) (he : e ∉ T)
     (hconn : G.Connects ((T.erase e') ∪ {e})) :
@@ -1183,6 +1235,7 @@ theorem isSpanningTree_of_exchange {T : Finset E} {e e' : E}
   rw [card_exchange he' he]
   exact hT.2
 
+omit [DecidableEq V] in
 theorem connects_erase_of_cyclic [Nonempty V] {S : Finset E} {e : E}
     (he : G.IsCyclicEdge S e) (hS : G.Connects S) :
     G.Connects (S.erase e) := by
@@ -1239,6 +1292,7 @@ theorem exists_isSpanningTree_subset_of_connects [Nonempty V] (S : Finset E)
   rw [hcard]
   exact hHtree.card_edgeFinset
 
+omit [DecidableEq E] in
 /-- The simple support of one multigraph spanning tree is a simple tree: the
 connectedness lower bound forces the support map to lose no edge objects. -/
 theorem supportGraph_isTree_of_spanningTree [Nonempty V] {T : Finset E}
@@ -1259,6 +1313,7 @@ theorem supportGraph_isTree_of_spanningTree [Nonempty V] {T : Finset E}
     simpa [Nat.card_eq_fintype_card] using hT.2
   omega
 
+omit [DecidableEq E] in
 theorem symEdge_injOn_of_spanningTree [Nonempty V] {T : Finset E}
     (hT : G.IsSpanningTree T) :
     Set.InjOn G.symEdge T := by
@@ -1273,6 +1328,7 @@ theorem symEdge_injOn_of_spanningTree [Nonempty V] {T : Finset E}
     omega
   exact Finset.card_image_iff.mp hcard
 
+omit [Fintype V] [DecidableEq V] in
 theorem isAcyclic_of_le {H K : SimpleGraph V} (hHK : H ≤ K)
     (hK : K.IsAcyclic) : H.IsAcyclic := by
   rw [SimpleGraph.isAcyclic_iff_path_unique]
@@ -1289,6 +1345,7 @@ theorem isAcyclic_of_le {H K : SimpleGraph V} (hHK : H ≤ K)
   exact (SimpleGraph.Walk.map_injective_of_injective
     (fun _ _ h => h) u v) hwalk
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- If every genuine tree edge used by a support walk is internal to a partition,
 then the walk gives an internal route in the multigraph. -/
 theorem reachableIn_inside_of_walk_of_no_crossing
@@ -1356,6 +1413,7 @@ theorem reachableIn_inside_of_walk_of_no_crossing
           exact Or.inr hgedge
         exact (SimpleGraph.Adj.reachable hadjInside).trans (ih hwa htail)
 
+omit [DecidableEq E] in
 theorem exists_crossing_tree_edge_of_not_internal_reachable
     {T : Finset E} {P : Setoid V} {u v : V}
     (p : (G.supportGraph T).Walk u v)
@@ -1364,11 +1422,12 @@ theorem exists_crossing_tree_edge_of_not_internal_reachable
       ¬ P.r (G.endAt f 0) (G.endAt f 1) := by
   classical
   by_contra hnone
-  push_neg at hnone
+  push Not at hnone
   apply hnot
   exact G.reachableIn_inside_of_walk_of_no_crossing p (P.refl u)
     (fun f hfT hfedge => hnone f hfT hfedge)
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem rel_of_reachableIn_inside {S : Finset E} {P : Setoid V}
     {a u v : V} (hua : P.r u a)
     (h : G.ReachableIn (G.insideEdges S P a) u v) :
@@ -1386,6 +1445,7 @@ theorem rel_of_reachableIn_inside {S : Finset E} {P : Setoid V}
         apply ih
         simpa [hends.1] using hf'.2.1
 
+omit [DecidableEq E] in
 /-- If every edge of a support walk is internal to P, then every genuine edge on
 the walk has both ends in the class of the walk's first vertex. -/
 theorem path_edge_ends_rel_start_of_no_crossing
@@ -1393,7 +1453,7 @@ theorem path_edge_ends_rel_start_of_no_crossing
     (p : (G.supportGraph T).Walk u v)
     (hno : ∀ f ∈ T, G.symEdge f ∈ p.edges →
       P.r (G.endAt f 0) (G.endAt f 1))
-    {f : E} (hfT : f ∈ T) (hfedge : G.symEdge f ∈ p.edges) :
+    {f : E} (hfedge : G.symEdge f ∈ p.edges) :
     P.r (G.endAt f 0) u ∧ P.r (G.endAt f 1) u := by
   have h0supp : G.endAt f 0 ∈ p.support :=
     p.mem_support_of_mem_edges hfedge (by simp [symEdge])
@@ -1421,7 +1481,7 @@ new edge preserves connectedness.  This is the multiedge form of the fundamental
 cycle exchange. -/
 theorem connects_exchange_of_path_edge [Nonempty V]
     {T : Finset E} {e e' : E}
-    (hT : G.IsSpanningTree T) (he : e ∉ T) (he' : e' ∈ T)
+    (hT : G.IsSpanningTree T) (he' : e' ∈ T)
     (p : (G.supportGraph T).Path (G.endAt e 0) (G.endAt e 1))
     (he'path : G.symEdge e' ∈ p.1.edges) :
     G.Connects (T.erase e' ∪ {e}) := by
@@ -1447,9 +1507,12 @@ theorem connects_exchange_of_path_edge [Nonempty V]
     have hEqWalk : qH.1 = p.1 :=
       (hHtree.existsUnique_path _ _).unique qH.2 p.2
     have hEq : qH = p := Subtype.ext hEqWalk
-    have hzqH : z ∈ qH.1.edges := by simpa [hEq] using he'path
+    have hzqH : z ∈ qH.1.edges := by
+      rw [hEq]
+      exact he'path
     have hzq : z ∈ q.1.edges := by
-      simpa [qH, SimpleGraph.Walk.edges_mapLe_eq_edges] using hzqH
+      simp [qH, SimpleGraph.Walk.edges_mapLe_eq_edges] at hzqH
+      exact hzqH
     have hzD : z ∈ D.edgeSet := q.1.edges_subset_edgeSet hzq
     have hzD' : z ∈ H.edgeSet ∧ z ∉ (zs : Set (Sym2 V)) := by
       simpa [D, SimpleGraph.deleteEdges] using hzD
@@ -1461,7 +1524,7 @@ theorem connects_exchange_of_path_edge [Nonempty V]
   have hDcard : D.edgeFinset.card = H.edgeFinset.card - 1 := by
     have hDel :
         D.edgeFinset = H.edgeFinset \ zs := by
-      simpa [D] using (SimpleGraph.edgeFinset_deleteEdges (G := H) zs)
+      simp [D, SimpleGraph.edgeFinset_deleteEdges]
     rw [hDel]
     have hzs : zs ⊆ H.edgeFinset := by
       simpa [zs] using hzH
@@ -1541,7 +1604,7 @@ theorem isSpanningTree_exchange_of_path_edge [Nonempty V]
     (p : (G.supportGraph T).Path (G.endAt e 0) (G.endAt e 1))
     (he'path : G.symEdge e' ∈ p.1.edges) :
     G.IsSpanningTree (T.erase e' ∪ {e}) := by
-  refine ⟨G.connects_exchange_of_path_edge hT he he' p he'path, ?_⟩
+  refine ⟨G.connects_exchange_of_path_edge hT he' p he'path, ?_⟩
   have hcardErase : (T.erase e').card = T.card - 1 := by
     simp [he']
   have heNotErase : e ∉ T.erase e' := by
@@ -1558,7 +1621,7 @@ theorem isSpanningTree_exchange_of_path_edge [Nonempty V]
 path, that cycle supplies an internal replacement route for the removed edge. -/
 theorem reachableIn_inside_exchange_of_path_edge_of_new_support
     {T : Finset E} {P : Setoid V} {u : V} {e e' : E}
-    (he : e ∉ T) (he' : e' ∈ T)
+    (he' : e' ∈ T)
     (p : (G.supportGraph T).Path (G.endAt e 0) (G.endAt e 1))
     (he'path : G.symEdge e' ∈ p.1.edges)
     (hnew : G.symEdge e ∉ p.1.edges)
@@ -1679,7 +1742,7 @@ theorem reachableIn_inside_exchange_of_path_edge_of_new_support
 edge already has the simple support of the one-edge fundamental path. -/
 theorem reachableIn_inside_exchange_of_path_edge [Nonempty V]
     {T : Finset E} {P : Setoid V} {u : V} {e e' : E}
-    (hT : G.IsSpanningTree T) (he : e ∉ T) (he' : e' ∈ T)
+    (hT : G.IsSpanningTree T) (he' : e' ∈ T)
     (p : (G.supportGraph T).Path (G.endAt e 0) (G.endAt e 1))
     (he'path : G.symEdge e' ∈ p.1.edges)
     (he0 : P.r (G.endAt e 0) u) (he1 : P.r (G.endAt e 1) u)
@@ -1690,8 +1753,8 @@ theorem reachableIn_inside_exchange_of_path_edge [Nonempty V]
       (G.endAt e' 0) (G.endAt e' 1) := by
   by_cases hnew : G.symEdge e ∉ p.1.edges
   · exact G.reachableIn_inside_exchange_of_path_edge_of_new_support
-      he he' p he'path hnew he0 he1 hpath
-  · push_neg at hnew
+      he' p he'path hnew he0 he1 hpath
+  · push Not at hnew
     let H := G.supportGraph T
     have hHtree : H.IsTree := by
       simpa [H] using G.supportGraph_isTree_of_spanningTree hT
@@ -1730,7 +1793,7 @@ theorem reachableIn_inside_exchange_of_path_edge [Nonempty V]
 This version does not assume that the old edge set is a tree. -/
 theorem reachableIn_exchange_of_path_edge
     {T : Finset E} {e e' : E}
-    (he : e ∉ T) (he' : e' ∈ T)
+    (he' : e' ∈ T)
     (p : (G.supportGraph T).Path (G.endAt e 0) (G.endAt e 1))
     (he'path : G.symEdge e' ∈ p.1.edges) :
     G.ReachableIn (T.erase e' ∪ {e}) (G.endAt e' 0) (G.endAt e' 1) := by
@@ -1739,10 +1802,10 @@ theorem reachableIn_exchange_of_path_edge
   · have hroute :=
       G.reachableIn_inside_exchange_of_path_edge_of_new_support
         (P := (⊤ : Setoid V)) (u := G.endAt e 0)
-        he he' p he'path hnew (by simp) (by simp)
+        he' p he'path hnew (by simp) (by simp)
         (by intro f hfT hfpath; exact ⟨by simp, by simp⟩)
     simpa [G.insideEdges_top] using hroute
-  · push_neg at hnew
+  · push Not at hnew
     have hlen : p.1.length = 1 := by
       apply p.2.length_eq_one_of_mem_edges
       simpa [symEdge] using hnew
@@ -1779,7 +1842,7 @@ theorem cyclicEdge_of_mem_path_of_cyclic_edge
       G.ReachableIn ((S.erase e).erase f ∪ {e})
         (G.endAt f 0) (G.endAt f 1) :=
     G.reachableIn_exchange_of_path_edge
-      (by simp) hf p hfpath
+      hf p hfpath
   have hsub : (S.erase e).erase f ∪ {e} ⊆ S.erase f := by
     intro x hx
     rcases Finset.mem_union.mp hx with hx | hx
@@ -1791,7 +1854,7 @@ theorem cyclicEdge_of_mem_path_of_cyclic_edge
       have hef : e ≠ f := by
         intro h
         subst f
-        simpa using hf
+        exact (Finset.mem_erase.mp hf).1 rfl
       exact Finset.mem_erase.mpr ⟨hef, heCyc.1⟩
   exact ⟨Finset.mem_of_mem_erase hf, G.reachableIn_mono hsub hroute⟩
 
@@ -1852,6 +1915,7 @@ theorem reachableIn_inside_erase_of_min_superfluous [Nonempty V] {k : ℕ}
   · rw [G.insideEdges_erase, Finset.erase_eq_self.mpr heInside]
     exact h
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- If every edge of T can already be traversed inside S, then every T-walk
 can be traversed inside S. -/
 theorem reachableIn_of_adj_reachable {S T : Finset E} {u v : V}
@@ -1898,11 +1962,11 @@ theorem refineSetoid_residual_erase_eq_of_min_superfluous [Nonempty V] {k : ℕ}
     exact ⟨huv, G.reachableIn_inside_erase_of_min_superfluous
       hsuper hmin htm h⟩
 
+omit [DecidableEq V] in
 /-- Adding an edge whose ends are already internally connected in their P-class
 does not alter refinement by that edge set. -/
 theorem refineSetoid_union_singleton_eq_of_internal_reachable
     {S : Finset E} {P : Setoid V} {e : E}
-    (hrel : P.r (G.endAt e 0) (G.endAt e 1))
     (hreach :
       G.ReachableIn (G.insideEdges S P (G.endAt e 0))
         (G.endAt e 0) (G.endAt e 1)) :
@@ -1971,7 +2035,7 @@ theorem refineSetoid_union_singleton_eq_of_internal_reachable
 not change the refinement made by that tree color. -/
 theorem refineSetoid_exchange_eq_of_path_internal [Nonempty V]
     {T : Finset E} {P : Setoid V} {e e' : E}
-    (hT : G.IsSpanningTree T) (he : e ∉ T) (he' : e' ∈ T)
+    (hT : G.IsSpanningTree T) (he' : e' ∈ T)
     (p : (G.supportGraph T).Path (G.endAt e 0) (G.endAt e 1))
     (he'path : G.symEdge e' ∈ p.1.edges)
     (heRel : P.r (G.endAt e 0) (G.endAt e 1))
@@ -2051,7 +2115,7 @@ theorem refineSetoid_exchange_eq_of_path_internal [Nonempty V]
             have hg := hpath g hgT hgpath
             exact ⟨P.trans hg.1 he0u, P.trans hg.2 he0u⟩
           have hroute :=
-            G.reachableIn_inside_exchange_of_path_edge hT he he' p he'path
+            G.reachableIn_inside_exchange_of_path_edge hT he' p he'path
               he0u he1u hpathU
           simpa [ReachableIn, hends.1, hends.2] using hroute
         · apply SimpleGraph.Adj.reachable
@@ -2076,7 +2140,7 @@ theorem refineSetoid_exchange_eq_of_path_internal [Nonempty V]
             have hg := hpath g hgT hgpath
             exact ⟨P.trans hg.1 he0u, P.trans hg.2 he0u⟩
           have hroute :=
-            G.reachableIn_inside_exchange_of_path_edge hT he he' p he'path
+            G.reachableIn_inside_exchange_of_path_edge hT he' p he'path
               he0u he1u hpathU
           simpa [ReachableIn, hends.1, hends.2] using hroute.symm
         · apply SimpleGraph.Adj.reachable
@@ -2135,6 +2199,7 @@ theorem prefixTrees_swap_of_path_edge [Nonempty V] {k : ℕ}
     rw [colorClass_swap_other χ hee' hneLast hneTree]
     exact hprefix a
 
+omit [DecidableEq V] in
 /-- Adding an edge whose ends were already connected does not change the component
 partition. -/
 theorem reachableIn_union_singleton_iff_of_reachable {S : Finset E} {e : E}
@@ -2164,6 +2229,7 @@ theorem reachableIn_union_singleton_iff_of_reachable {S : Finset E} {e : E}
   · intro h
     exact h.mono (G.supportGraph_mono (by intro f hf; exact Finset.mem_union_left _ hf))
 
+omit [DecidableEq V] in
 /-- Deleting a cyclic edge and then adding an edge internal to the old components
 leaves all reachability relations unchanged. -/
 theorem reachableIn_erase_union_singleton_iff_of_cyclic_of_reachable
@@ -2180,6 +2246,7 @@ theorem reachableIn_erase_union_singleton_iff_of_cyclic_of_reachable
     exact h.mono (G.supportGraph_mono (Finset.erase_subset _ _))
   · exact G.reachableIn_erase_of_cyclic he
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- Pointwise equality of reachability gives equality of connected-component
 cardinalities for arbitrary edge sets. -/
 theorem connectedComponent_card_eq_of_reachable_iff
@@ -2197,6 +2264,7 @@ theorem connectedComponent_card_eq_of_reachable_iff
       exact h u v)
   exact Nat.card_congr e
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- Pointwise equality of reachability gives equality of the numbers of connected
 components. -/
 theorem residualComponents_eq_of_reachable_iff {k : ℕ}
@@ -2209,6 +2277,7 @@ theorem residualComponents_eq_of_reachable_iff {k : ℕ}
     Nat.card (G.supportGraph (residualClass χ)).ConnectedComponent
   exact G.connectedComponent_card_eq_of_reachable_iff h
 
+omit [DecidableEq V] in
 /-- Adding an edge between two distinct components strictly decreases the number of
 components. -/
 theorem connectedComponent_card_lt_of_union_singleton_of_not_reachable
@@ -2272,6 +2341,7 @@ theorem residualClass_swap_of_residual_of_tree {k : ℕ}
   simpa [residualClass, hχe] using
     (colorClass_swap_left χ hee' hcol)
 
+omit [DecidableEq V] in
 theorem residualComponents_swap_eq_of_cyclic_of_reachable {k : ℕ}
     {χ : E → Fin (k + 1)} {i : Fin k} {e e' : E}
     (heRes : e ∈ residualClass χ)
@@ -2287,6 +2357,7 @@ theorem residualComponents_swap_eq_of_cyclic_of_reachable {k : ℕ}
   exact G.reachableIn_erase_union_singleton_iff_of_cyclic_of_reachable
     heCyc he'Reach u v
 
+omit [DecidableEq V] in
 /-- In the unchanged-component case, the tree edge moved to the residual color is
 itself cyclic: after deleting it, the old residual graph with the old cyclic edge
 deleted remains. -/
@@ -2316,10 +2387,11 @@ theorem cyclicEdge_swap_of_cyclic_of_reachable {k : ℕ}
         (((residualClass χ).erase e ∪ {e'}).erase e') =
           (residualClass χ).erase e := by
         ext f
-        simp [hee', hee'.symm, he'NotRes]
+        simp [hee'.symm, he'NotRes]
     rw [herase]
     exact G.reachableIn_erase_of_cyclic heCyc he'Reach
 
+omit [DecidableEq V] in
 theorem residualComponents_swap_lt_of_cyclic_of_not_reachable {k : ℕ}
     {χ : E → Fin (k + 1)} {i : Fin k} {e e' : E}
     (heRes : e ∈ residualClass χ)
@@ -2352,6 +2424,7 @@ theorem residualComponents_swap_lt_of_cyclic_of_not_reachable {k : ℕ}
   rw [residualClass_swap_of_residual_of_tree heRes he'T]
   exact hlt.trans_le hEraseEq.le
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- Level zero means that the endpoints lie in different residual components. -/
 theorem not_reachable_residual_of_level_zero [Nonempty V] {k : ℕ}
     {χ : E → Fin (k + 1)} {e : E}
@@ -2370,6 +2443,7 @@ theorem not_reachable_residual_of_level_zero [Nonempty V] {k : ℕ}
   rw [G.insideEdges_top]
   exact hreach
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- Every positive-level edge has both ends in one residual component. -/
 theorem reachable_residual_of_positive_level [Nonempty V] {k : ℕ}
     {χ : E → Fin (k + 1)} {e : E} {j : ℕ}
@@ -2385,6 +2459,7 @@ theorem reachable_residual_of_positive_level [Nonempty V] {k : ℕ}
   rw [hP1] at hrel1
   simpa [G.insideEdges_top] using hrel1.2
 
+omit [DecidableEq V] in
 /-- If S is connected inside the P-class of u, then its internal edge objects
 contain a tree on that class.  The proof takes a simple tree in the induced support
 graph and then chooses one genuine multiedge above each of its edges. -/
@@ -2460,8 +2535,8 @@ noncomputable def classFiberEquiv (P : Setoid V) (q : Quotient P) :
     ⟨v.1, (Quotient.sound v.2).trans (Quotient.out_eq q)⟩
   invFun v :=
     ⟨v.1, Quotient.eq'.mp (v.2.trans (Quotient.out_eq q).symm)⟩
-  left_inv v := Subtype.ext rfl
-  right_inv v := Subtype.ext rfl
+  left_inv _ := Subtype.ext rfl
+  right_inv _ := Subtype.ext rfl
 
 /-- The quotient fibers, tagged by their quotient vertex, are just the original
 vertex type. -/
@@ -2475,6 +2550,7 @@ noncomputable def quotientSigmaEquiv (P : Setoid V) :
     rfl
   right_inv v := rfl
 
+omit [DecidableEq V] in
 theorem sum_card_setoid_classes (P : Setoid V) :
     (∑ q : Quotient P, Nat.card {v : V // P.r v (Quotient.out q)}) =
       Fintype.card V := by
@@ -2491,6 +2567,7 @@ theorem sum_card_setoid_classes (P : Setoid V) :
     _ = Nat.card V := Nat.card_congr (quotientSigmaEquiv P)
     _ = Fintype.card V := Nat.card_eq_fintype_card
 
+omit [DecidableEq V] in
 /-- Kaiser's counting equality: a spanning tree that is connected inside every
 partition class has exactly one fewer crossing edge than there are classes. -/
 theorem crossingClass_card_eq_of_spanningTree_of_internal [Nonempty V]
@@ -2579,6 +2656,7 @@ theorem crossingClass_card_eq_of_spanningTree_of_internal [Nonempty V]
     omega
   exact le_antisymm hupper' hlow
 
+omit [DecidableEq V] in
 /-- Every connected edge set has at least one crossing edge per non-root quotient
 class.  This is the elementary lower-bound half of the partition count: contract the
 partition classes and take a spanning tree in the contracted multigraph. -/
@@ -2600,12 +2678,14 @@ theorem quotient_card_sub_one_le_crossingClass_card [Nonempty V]
   rw [← hTcard]
   simpa using hTle
 
+omit [DecidableEq V] in
 theorem quotient_card_sub_one_le_crossingEdges_card [Nonempty V]
     (S : Finset E) (P : Setoid V) (hS : G.Connects S) :
     Nat.card (Quotient P) - 1 ≤ (G.crossingEdges P).card := by
   exact (G.quotient_card_sub_one_le_crossingClass_card S P hS).trans
     (Finset.card_le_card (G.crossingClass_subset_crossingEdges S P))
 
+omit [DecidableEq V] in
 /-- The easy direction of Nash-Williams--Tutte: disjoint spanning trees supply disjoint
 crossing-edge sets for every partition. -/
 theorem satisfiesTreePackingCondition_of_hasTreePacking [Nonempty V] {k : ℕ}
@@ -2850,6 +2930,7 @@ noncomputable def finiteLevelValue {k : ℕ} (χ : E → Fin k) (e : E) : ℕ :=
   classical
   exact if h : ∃ m, G.HasFiniteLevel χ e m then Nat.find h else 0
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem finiteLevelValue_spec {k : ℕ} {χ : E → Fin k} {e : E}
     (h : ∃ m, G.HasFiniteLevel χ e m) :
     G.HasFiniteLevel χ e (G.finiteLevelValue χ e) := by
@@ -2858,11 +2939,13 @@ theorem finiteLevelValue_spec {k : ℕ} {χ : E → Fin k} {e : E}
   rw [dif_pos h]
   exact Nat.find_spec h
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem finiteLevelValue_eq_of_level {k : ℕ} {χ : E → Fin k} {e : E} {m : ℕ}
     (hm : G.HasFiniteLevel χ e m) :
     G.finiteLevelValue χ e = m :=
   G.finiteLevel_unique (G.finiteLevelValue_spec ⟨m, hm⟩) hm
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem exists_firstDisconnectedColor_of_finiteLevel {k : ℕ}
     {χ : E → Fin k} {e : E} {j : ℕ}
     (hj : G.HasFiniteLevel χ e j) :
@@ -2878,6 +2961,7 @@ theorem exists_firstDisconnectedColor_of_finiteLevel {k : ℕ}
       simpa [Nat.add_comm, Nat.add_left_comm, Nat.add_assoc] using
         (hnext ▸ hj.1)
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem finiteLevel_of_partitions_eq_upto {k : ℕ}
     {χ χ' : E → Fin k} {e : E} {n j : ℕ}
     (hEq : ∀ t : ℕ, t ≤ j →
@@ -2966,7 +3050,7 @@ theorem exists_min_level_tree_edge_on_path_anchored_of_superfluous
     G.exists_min_level_tree_edge_on_path_of_superfluous hprefix hsuper
   refine ⟨i, e', j, p, he'T, he'path, hjm, hj, ?_⟩
   intro f hfT hfpath
-  exact G.path_edge_ends_rel_start_of_no_crossing p.1 hno hfT hfpath
+  exact G.path_edge_ends_rel_start_of_no_crossing p.1 hno hfpath
 
 /-- Kaiser's claim: after exchanging a minimum-level edge on the fundamental
 cycle, the deterministic partition sequence is unchanged through that level. -/
@@ -3043,11 +3127,6 @@ theorem kaiserPartition_eq_upto_of_min_exchange [Nonempty V] {k : ℕ}
         by_cases hdi : d = i.castSucc
         · subst d
           rw [htreeClass]
-          have heNotT : e ∉ colorClass χ i.castSucc := by
-            intro heT
-            exact (Finset.disjoint_left.mp
-              (colorClass_disjoint χ (Fin.castSucc_ne_last i))
-              heT heRes).elim
           have heRel :
               P.r (G.endAt e 0) (G.endAt e 1) :=
             G.kaiserPartition_refines_of_le χ (Nat.le_of_lt htm)
@@ -3061,17 +3140,11 @@ theorem kaiserPartition_eq_upto_of_min_exchange [Nonempty V] {k : ℕ}
             exact ⟨G.kaiserPartition_refines_of_le χ htj' hf.1,
               G.kaiserPartition_refines_of_le χ htj' hf.2⟩
           exact G.refineSetoid_exchange_eq_of_path_internal
-            (hprefix i) heNotT he'T p he'path heRel hpathP
+            (hprefix i) he'T p he'path heRel hpathP
         · by_cases hdlast : d = Fin.last k
           · subst d
             have hcLast : c = Fin.last k := by
               exact le_antisymm (Fin.le_last c) hdc
-            have hrel :
-                P.r (G.endAt e' 0) (G.endAt e' 1) := by
-              have he'P := hpath e' he'T he'path
-              exact P.trans
-                (G.kaiserPartition_refines_of_le χ htj' he'P.1)
-                (P.symm (G.kaiserPartition_refines_of_le χ htj' he'P.2))
             have hnext :
                 G.kaiserPartition χ (t + 1) =
                   G.refineSetoid P (residualClass χ) := by
@@ -3096,7 +3169,7 @@ theorem kaiserPartition_eq_upto_of_min_exchange [Nonempty V] {k : ℕ}
               G.refineSetoid P ((residualClass χ).erase e ∪ {e'}) =
                   G.refineSetoid P ((residualClass χ).erase e) :=
                 G.refineSetoid_union_singleton_eq_of_internal_reachable
-                  hrel he'Route
+                  he'Route
               _ = G.refineSetoid P (residualClass χ) :=
                 G.refineSetoid_residual_erase_eq_of_min_superfluous
                   hsuper hmin htm
@@ -3140,6 +3213,7 @@ noncomputable def minSuperfluousLevel {k : ℕ} (χ : E → Fin (k + 1)) : ℕ :
   classical
   exact if h : ∃ m, G.HasSuperfluousLevel χ m then Nat.find h else 0
 
+omit [DecidableEq V] in
 theorem minSuperfluousLevel_spec {k : ℕ} {χ : E → Fin (k + 1)}
     (h : G.HasSuperfluousEdge χ) :
     G.HasSuperfluousLevel χ (G.minSuperfluousLevel χ) := by
@@ -3151,6 +3225,7 @@ theorem minSuperfluousLevel_spec {k : ℕ} {χ : E → Fin (k + 1)}
   rw [dif_pos hex]
   exact Nat.find_spec hex
 
+omit [DecidableEq V] in
 theorem minSuperfluousLevel_le {k : ℕ} {χ : E → Fin (k + 1)} {m : ℕ}
     (hm : G.HasSuperfluousLevel χ m) :
     G.minSuperfluousLevel χ ≤ m := by
@@ -3283,7 +3358,7 @@ theorem hasKaiserImprovementStep_of_condition [Nonempty V] {k : ℕ}
           (residualClass χ').erase e' = (residualClass χ).erase e := by
         rw [hresClass]
         ext g
-        simp [hee', hee'.symm, he'NotRes]
+        simp [hee'.symm, he'NotRes]
       have hq' :
           ∃ q' : (G.supportGraph ((residualClass χ').erase e')).Path
               (G.endAt e' 0) (G.endAt e' 1),
@@ -3321,17 +3396,12 @@ theorem hasKaiserImprovementStep_of_condition [Nonempty V] {k : ℕ}
         by_cases hdi : d = i.castSucc
         · subst d
           rw [htreeClass]
-          have heNotT : e ∉ colorClass χ i.castSucc := by
-            intro heT
-            exact (Finset.disjoint_left.mp
-              (colorClass_disjoint χ (Fin.castSucc_ne_last i))
-              heT hsuper.1.1).elim
           have heRel :
               P.r (G.endAt e 0) (G.endAt e 1) :=
             G.kaiserPartition_refines_of_le χ (Nat.le_of_lt hjm)
               hsuper.2.1
           exact G.refineSetoid_exchange_eq_of_path_internal
-            (hprefix i) heNotT he'T p he'path heRel hpath
+            (hprefix i) he'T p he'path heRel hpath
         · by_cases hdlast : d = Fin.last k
           · subst d
             exfalso
@@ -3384,6 +3454,7 @@ theorem hasKaiserImprovementStep_of_condition [Nonempty V] {k : ℕ}
         G.minSuperfluousLevel_le ⟨e', he'Cyc, hj'⟩
       exact lt_of_le_of_lt hle hjm
 
+omit [DecidableEq V] in
 /-- Kaiser's lexicographic extremal choice: an improvement step rules out a disconnected
 residual class.  This is the finite-descent shell of the short proof. -/
 theorem exists_connected_residual_of_kaiser_step [Nonempty V] {k : ℕ}
@@ -3419,6 +3490,7 @@ theorem exists_connected_residual_of_kaiser_step [Nonempty V] {k : ℕ}
       have hle := hχmin χ' hχ'B
       exact False.elim (Nat.not_lt_of_ge hle himprove.2)
 
+omit [Fintype E] [DecidableEq E] in
 theorem packing_index_unique {k : ℕ} {T : Fin k → Finset E}
     (hdisj : ∀ i j, i ≠ j → Disjoint (T i) (T j))
     {e : E} {i j : Fin k} (hei : e ∈ T i) (hej : e ∈ T j) : i = j := by
@@ -3507,6 +3579,7 @@ theorem hasTreePacking_of_kaiser_steps [Nonempty V]
               (colorClass_disjoint χ' (Fin.castSucc_ne_last b)) heb' heLast).elim
           · exact (hij rfl).elim
 
+omit [DecidableEq V] [DecidableEq E] in
 theorem satisfiesTreePackingCondition_mono {a b : ℕ}
     (hab : a ≤ b)
     (h : G.SatisfiesTreePackingCondition b) :

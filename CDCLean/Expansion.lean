@@ -49,10 +49,12 @@ def halfEdgeSigmaEquiv : HalfEdge E ≃ (v : V) × G.halfEdgesAt v where
     subst v
     rfl
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem halfEdgeSigmaEquiv_fst (h : HalfEdge E) :
     (halfEdgeSigmaEquiv G h).1 = G.vertex h := rfl
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem vertex_halfEdgeSigmaEquiv_symm (p : (v : V) × G.halfEdgesAt v) :
     G.vertex ((halfEdgeSigmaEquiv G).symm p) = p.1 := by
@@ -70,10 +72,12 @@ noncomputable def rotationPerm : Equiv.Perm (HalfEdge E) :=
   (halfEdgeSigmaEquiv G).trans
     ((Equiv.sigmaCongrRight (fiberCycle G)).trans (halfEdgeSigmaEquiv G).symm)
 
+omit [DecidableEq E] in
 theorem rotationPerm_sameVertex (h : HalfEdge E) :
     G.vertex (rotationPerm G h) = G.vertex h := by
   simp [rotationPerm]
 
+omit [DecidableEq E] in
 theorem rotationPerm_ne (hne : ∀ v, G.degree v ≠ 1) (h : HalfEdge E) :
     rotationPerm G h ≠ h := by
   intro heq
@@ -87,6 +91,7 @@ theorem rotationPerm_ne (hne : ∀ v, G.degree v ≠ 1) (h : HalfEdge E) :
   simp only [fiberCycle, Equiv.trans_apply, Equiv.apply_symm_apply] at hi
   exact finRotate_ne_self_of_card_ne_one (hne (G.vertex h)) _ hi
 
+omit [DecidableEq E] in
 theorem rotationPerm_fiberTransitive (h k : HalfEdge E)
     (hvk : G.vertex h = G.vertex k) :
     ∃ n : ℕ, (rotationPerm G : HalfEdge E → HalfEdge E)^[n] h = k := by
@@ -145,6 +150,7 @@ noncomputable def rotationSystemOfDegreeNeOne (hne : ∀ v, G.degree v ≠ 1) :
   next_ne := rotationPerm_ne G hne
   fiberTransitive := rotationPerm_fiberTransitive G
 
+omit [DecidableEq E] in
 /-- A bridgeless loopless finite graph has no vertex of degree one: the unique incident edge
 would itself be a singleton cut. -/
 theorem degree_ne_one_of_bridgeless (hb : G.Bridgeless) (v : V) : G.degree v ≠ 1 := by
@@ -210,11 +216,13 @@ private def expansionFromEnd :
   | (Sum.inl e, j) => ((e, j), 0)
   | (Sum.inr h, j) => if j = 0 then (h, 1) else (R.next h, 2)
 
+omit [DecidableEq V] [DecidableEq E] in
 private theorem expansion_left_inverse :
     Function.LeftInverse (expansionFromEnd G R) (expansionToEnd G R) := by
   rintro ⟨h, i⟩
   fin_cases i <;> simp [expansionToEnd, expansionFromEnd]
 
+omit [DecidableEq V] [DecidableEq E] in
 private theorem expansion_right_inverse :
     Function.RightInverse (expansionFromEnd G R) (expansionToEnd G R) := by
   rintro ⟨e, j⟩
@@ -254,16 +262,19 @@ def expansionGraph : FiniteGraph G.ExpandedVertex G.ExpandedEdge where
         exact Fin.zero_ne_one (congrArg Prod.snd heq)
     | inr h => simpa using (R.next_ne h).symm
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem expansionGraph_spoke_endAt (e : E) (j : Fin 2) :
     (expansionGraph G R).endAt (Sum.inl e) j = (e, j) := by
   rfl
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem expansionGraph_ring_endAt_zero (h : G.ExpandedVertex) :
     (expansionGraph G R).endAt (Sum.inr h) 0 = h := by
   rfl
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem expansionGraph_ring_endAt_one (h : G.ExpandedVertex) :
     (expansionGraph G R).endAt (Sum.inr h) 1 = R.next h := by
@@ -280,6 +291,7 @@ private theorem finiteGraph_eq_of_endAt_eq
       cases h
       rfl
 
+omit [DecidableEq V] [DecidableEq E] in
 /-- The explicit endpoint presentation agrees with forgetting the cubic incidence presentation. -/
 theorem cubicExpansion_toFiniteGraph_eq :
     (cubicExpansion G R).toFiniteGraph = expansionGraph G R := by
@@ -397,21 +409,25 @@ theorem cubicExpansion_bridgeless (hb : G.Bridgeless) :
   rw [cubicExpansion_toFiniteGraph_eq G R]
   exact expansionGraph_bridgeless G R hb
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem cubicExpansion_edgeAt_zero (h : G.ExpandedVertex) :
     (cubicExpansion G R).edgeAt h 0 = Sum.inl h.1 := by
   rfl
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem cubicExpansion_edgeAt_one (h : G.ExpandedVertex) :
     (cubicExpansion G R).edgeAt h 1 = Sum.inr h := by
   rfl
 
+omit [DecidableEq V] [DecidableEq E] in
 @[simp]
 theorem cubicExpansion_edgeAt_two (h : G.ExpandedVertex) :
     (cubicExpansion G R).edgeAt h 2 = Sum.inr (R.next.symm h) := by
   rfl
 
+omit [DecidableEq E] in
 /-- Summing cubic parity around the ring over an original vertex cancels the two copies of
 each ring edge, leaving exactly the parity equation for the original spokes. -/
 theorem projected_vertex_even

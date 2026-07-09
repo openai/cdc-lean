@@ -20,6 +20,7 @@ def toFiniteGraph : FiniteGraph V E where
     intro e
     exact K.loopless e
 
+omit [DecidableEq E] in
 theorem sum_incident_ends
     {A : Type*} [AddCommMonoid A] (q : E → A) (v : V) :
     (∑ e : E, ∑ j : Fin 2, if K.endAt e j = v then q e else 0) =

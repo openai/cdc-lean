@@ -144,6 +144,7 @@ theorem card_zeroOnFlows_eq_of_addEquiv
     Fintype.card (G.ZeroOnFlows A S) = Fintype.card (G.ZeroOnFlows B S) :=
   Fintype.card_congr (G.zeroOnFlowsCongr e S)
 
+omit [DecidableEq E] in
 /-- Pointwise addition preserves the circulation equations. -/
 theorem isFlow_add {A : Type*} [AddCommGroup A] {f g : E → A}
     (hf : G.IsFlow f) (hg : G.IsFlow g) : G.IsFlow (f + g) := by
@@ -160,6 +161,7 @@ theorem isFlow_add {A : Type*} [AddCommGroup A] {f g : E → A}
   have hg' := sub_eq_zero.mp (hg v)
   rw [hsum 0, hsum 1, hf', hg', sub_self]
 
+omit [DecidableEq E] in
 /-- An integer circulation can be evaluated at any element of any additive commutative group. -/
 theorem isFlow_int_smul {A : Type*} [AddCommGroup A] {c : E → ℤ}
     (hc : G.IsFlow c) (x : A) : G.IsFlow (fun k ↦ c k • x) := by
@@ -178,6 +180,7 @@ def divergence {A : Type*} [AddCommGroup A] (f : E → A) (v : V) : A :=
   (∑ k : E, if G.endAt k 0 = v then f k else 0) -
     ∑ k : E, if G.endAt k 1 = v then f k else 0
 
+omit [DecidableEq E] in
 theorem divergence_add {A : Type*} [AddCommGroup A] (f g : E → A) (v : V) :
     G.divergence (f + g) v = G.divergence f v + G.divergence g v := by
   have hsum (j : Fin 2) :
@@ -191,6 +194,7 @@ theorem divergence_add {A : Type*} [AddCommGroup A] (f g : E → A) (v : V) :
   simp only [divergence, hsum]
   abel
 
+omit [DecidableEq E] in
 theorem divergence_neg {A : Type*} [AddCommGroup A] (f : E → A) (v : V) :
     G.divergence (-f) v = -G.divergence f v := by
   have hsum (j : Fin 2) :
@@ -209,6 +213,7 @@ def HasIntegerPath (S : Finset E) (u v : V) : Prop :=
   ∃ c : E → ℤ, (∀ k ∈ S, c k = 0) ∧ ∀ w : V,
     G.divergence c w = (if u = w then 1 else 0) - (if v = w then 1 else 0)
 
+omit [DecidableEq E] in
 theorem hasIntegerPath_refl (S : Finset E) (u : V) : G.HasIntegerPath S u u := by
   refine ⟨fun _ ↦ 0, by simp, ?_⟩
   intro w
@@ -223,7 +228,7 @@ theorem divergence_single_one (k : E) (w : V) :
     rw [Fintype.sum_eq_single k]
     · simp
     · intro l hlk
-      simp [Pi.single_apply, hlk]
+      simp [hlk]
   rw [divergence, hsum 0, hsum 1]
 
 theorem hasIntegerPath_single (S : Finset E) (k : E) (hk : k ∉ S) :
@@ -231,9 +236,10 @@ theorem hasIntegerPath_single (S : Finset E) (k : E) (hk : k ∉ S) :
   refine ⟨Pi.single k 1, ?_, ?_⟩
   · intro l hl
     have hlk : l ≠ k := fun h ↦ hk (h ▸ hl)
-    simp [Pi.single_apply, hlk]
+    simp [hlk]
   · exact G.divergence_single_one k
 
+omit [DecidableEq E] in
 theorem HasIntegerPath.symm {S : Finset E} {u v : V}
     (h : G.HasIntegerPath S u v) : G.HasIntegerPath S v u := by
   obtain ⟨c, hcS, hc⟩ := h
@@ -244,6 +250,7 @@ theorem HasIntegerPath.symm {S : Finset E} {u v : V}
   rw [G.divergence_neg, hc w]
   by_cases hu : u = w <;> by_cases hv : v = w <;> simp [hu, hv]
 
+omit [DecidableEq E] in
 theorem HasIntegerPath.trans {S : Finset E} {u v w : V}
     (h₁ : G.HasIntegerPath S u v) (h₂ : G.HasIntegerPath S v w) :
     G.HasIntegerPath S u w := by
@@ -287,7 +294,7 @@ theorem hasCycleCorrection_of_integerPath
     have hke : k ≠ e := (Finset.mem_erase.mp hk).1
     have hdk : d k = 0 := hdS k (Finset.mem_of_mem_erase hk)
     change q k + (-d) k = 0
-    simp [q, Pi.single_apply, hke, hdk]
+    simp [q, hke, hdk]
 
 /-- Edge-addition step behind the spanning-forest recurrence.  Allowing an edge equipped with a
 cycle correction is equivalent to choosing an old flow and one free coefficient-group value. -/
@@ -348,11 +355,13 @@ components. -/
 def IsForcedZero (S : Finset E) (e : E) : Prop :=
   ∀ (A : Type) [AddCommGroup A], ∀ f : G.ZeroOnFlows A (S.erase e), f.1 e = 0
 
+omit [Fintype V] in
 private theorem sum_endpoint_indicator
     {A : Type*} [AddCommGroup A] (U : Finset V) (x : V) (a : A) :
     (∑ v ∈ U, if x = v then a else 0) = if x ∈ U then a else 0 := by
-  simpa using Finset.sum_ite_eq U x (fun _ ↦ a)
+  simp
 
+omit [DecidableEq E] in
 /-- Summing conservation over a vertex set leaves only the signed crossing-edge terms. -/
 theorem sum_conservation_eq_cut
     {A : Type*} [AddCommGroup A] (f : E → A) (U : Finset V) :
@@ -377,7 +386,7 @@ def HasCutSeparation (S : Finset E) (e : E) : Prop :=
 
 /-- A separating cut supplies the forced-zero certificate in the edge-addition recurrence. -/
 theorem isForcedZero_of_cutSeparation
-    (S : Finset E) (e : E) (he : e ∈ S) (hcut : G.HasCutSeparation S e) :
+    (S : Finset E) (e : E) (hcut : G.HasCutSeparation S e) :
     G.IsForcedZero S e := by
   obtain ⟨U, hecross, hallowed⟩ := hcut
   intro A _ f
@@ -418,7 +427,7 @@ theorem isForcedZero_of_cutSeparation
 
 /-- Allowing a forced-zero edge does not change the flow space. -/
 def allowForcedEdgeEquiv
-    {A : Type} [AddCommGroup A] (S : Finset E) (e : E) (he : e ∈ S)
+    {A : Type} [AddCommGroup A] (S : Finset E) (e : E)
     (hforced : G.IsForcedZero S e) :
     G.ZeroOnFlows A S ≃ G.ZeroOnFlows A (S.erase e) where
   toFun f := ⟨f.1, f.2.1, fun k hk ↦ f.2.2 k (Finset.mem_of_mem_erase hk)⟩
@@ -433,10 +442,10 @@ def allowForcedEdgeEquiv
 
 theorem card_zeroOnFlows_erase_of_forced
     {A : Type} [AddCommGroup A] [Fintype A]
-    (S : Finset E) (e : E) (he : e ∈ S) (hforced : G.IsForcedZero S e) :
+    (S : Finset E) (e : E) (hforced : G.IsForcedZero S e) :
     Fintype.card (G.ZeroOnFlows A (S.erase e)) =
       Fintype.card (G.ZeroOnFlows A S) :=
-  (Fintype.card_congr (G.allowForcedEdgeEquiv S e he hforced)).symm
+  (Fintype.card_congr (G.allowForcedEdgeEquiv S e hforced)).symm
 
 /-- A certificate that an allowed-edge set can be built from the empty set, with every edge
 addition justified by either a cycle correction or a forced-zero cut. -/
@@ -461,8 +470,8 @@ theorem card_zeroOnFlows_eq_of_reduction
       rw [G.card_zeroOnFlows_erase_of_cycleCorrection S e he hcycle,
         G.card_zeroOnFlows_erase_of_cycleCorrection S e he hcycle, ih, hcard]
   | @eraseForced S e hred he hforced ih =>
-      rw [G.card_zeroOnFlows_erase_of_forced S e he hforced,
-        G.card_zeroOnFlows_erase_of_forced S e he hforced, ih]
+      rw [G.card_zeroOnFlows_erase_of_forced S e hforced,
+        G.card_zeroOnFlows_erase_of_forced S e hforced, ih]
 
 /-- Inclusion--exclusion reduces nowhere-zero flow counting to counting flows that vanish on
 specified edge sets.  This is the exact interface at which a spanning-forest completion proof
@@ -601,7 +610,7 @@ theorem zeroOnCardinalityInvariant_of_pathCut
   intro S e he
   rcases hpc S e he with hcycle | hcut
   · exact Or.inl hcycle
-  · exact Or.inr (G.isForcedZero_of_cutSeparation S e he hcut)
+  · exact Or.inr (G.isForcedZero_of_cutSeparation S e hcut)
 
 /-- The exact, local form of Tutte's group-order invariance needed for coefficient transfer. -/
 def FlowCardinalityInvariant : Prop :=

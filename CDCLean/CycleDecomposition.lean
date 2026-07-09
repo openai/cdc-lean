@@ -54,11 +54,12 @@ structure Cycle where
   even : G.IsEvenEdgeSet edges
   minimal : ∀ D : Finset E, D.Nonempty → D ⊆ edges → G.IsEvenEdgeSet D → D = edges
 
+omit [DecidableEq E] in
 private theorem singleton_not_even (e : E) : ¬ G.IsEvenEdgeSet {e} := by
   intro h
   have he := h (G.endAt e 0)
   have hne : G.endAt e 1 ≠ G.endAt e 0 := (G.loopless e).symm
-  simpa [edgeIncidence, hne] using he
+  simp [edgeIncidence, hne] at he
 
 /-- Two distinct parallel edge objects form the usual length-two multigraph cycle. -/
 def parallelPairCycle (e f : E) (hef : e ≠ f) (hpar : G.AreParallel e f) : G.Cycle where
@@ -141,7 +142,7 @@ theorem decompose_even_edge_set (F : Finset E) (hF : G.IsEvenEdgeSet F) :
         intro heq
         obtain ⟨e, heD⟩ := hDne
         have : e ∈ F \ D := by simpa [heq] using hDF heD
-        simpa [heD] using this
+        simp [heD] at this
       obtain ⟨LD, hLD⟩ := ih D hDssub hDeven
       obtain ⟨LR, hLR⟩ := ih (F \ D) hRssub (G.even_sdiff hDF hF hDeven)
       refine ⟨LD ++ LR, ?_⟩
@@ -164,6 +165,7 @@ private theorem f2_eq_zero_or_one (x : F₂) : x = 0 ∨ x = 1 := by
 def IndexedEvenDoubleCover.support (C : G.IndexedEvenDoubleCover) (s : Gamma) : Finset E :=
   Finset.univ.filter fun e ↦ C.member s e = 1
 
+omit [DecidableEq E] in
 theorem IndexedEvenDoubleCover.support_even (C : G.IndexedEvenDoubleCover) (s : Gamma) :
     G.IsEvenEdgeSet (IndexedEvenDoubleCover.support G C s) := by
   intro v
